@@ -1,0 +1,53 @@
+# ========================================================================
+# Neuro-Symbolic Theft Detection System - Configuration (v2.0)
+# ========================================================================
+# Loaded by pipeline.load_config(). Used by gluecode.py (desktop GUI),
+# detection_worker.py (web app) and all experiment scripts, so every entry
+# point runs the same parameters. Any key left out falls back to the default
+# in pipeline.DEFAULTS.
+#
+# Pixel values are specified at a 1280x720 reference resolution and are
+# scaled automatically to the actual video (auto_scale: true), e.g. x0.27
+# for 320x240 UCF-Crime footage.
+# ========================================================================
+
+# --- Input / perception -------------------------------------------------
+video_source: '0'              # '0' = default webcam, or a path to a video file
+yolo_model: yolo11m.pt
+detection_confidence: 0.35     # YOLO threshold for every target class
+person_confidence: 0.50        # additional threshold for 'person'
+device: auto                   # auto | mps | cuda | cpu
+roi_polygon: null              # e.g. [[100,100],[1180,100],[1180,620],[100,620]]
+
+# --- Tracking / pruning (px at 1280x720) ----------------------------------
+auto_scale: true
+min_lifetime: 5                # frames before a track is reported
+max_distance: 100.0            # association gate (px per frame)
+motion_threshold: 2.0          # net px/frame above which an object is 'moving'
+static_min_frames: 10          # frames at rest before an object 'was_static'
+max_missed: 10                 # frames a lost track is coasted
+validate_persons: true
+person_min_height: 80.0
+person_aspect_min: 1.5
+person_aspect_max: 3.5
+person_static_reject_frames: 100
+
+# --- Scene graph (px at 1280x720) -----------------------------------------
+distance_mode: gap             # gap = box-to-box distance, center = centre distance
+near_max: 100.0                # near(A,B) if distance <= near_max
+contact_max: 10.0              # contact(A,B) if distance <= contact_max
+movement_threshold: 30.0       # moved_from_origin threshold
+teleport_distance: 200.0
+proximity_window: 20           # frames a person-object proximity is remembered
+reappear_window: 30
+border_margin: 0.03            # objects lost within 3% of the edge 'left the scene'
+
+# --- Reasoning -------------------------------------------------------------
+reasoning_backend: auto        # auto | prolog | python
+rules_file: surveillance_rules.pl
+enable_pickpocket: true
+
+# --- Display (GUI / web app only) ------------------------------------------
+alert_threshold: 0.5           # only events scoring >= this raise an on-screen alert
+spotlight_size: 250
+alert_duration: 5.0

@@ -1,0 +1,19 @@
+# Neuro-Symbolic Theft Detection System v2.0 - Python dependencies
+# Install:  pip install -r requirements.txt
+# Prolog backend also needs SWI-Prolog itself:  brew install swi-prolog
+
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.3.0          # YOLO11
+opencv-python>=4.8.0        # (do not also install opencv-contrib-python; they conflict)
+shapely>=2.0.0
+scipy>=1.10.0
+numpy>=1.24.0
+pyyaml>=6.0                 # config.yaml
+pyswip>=0.3.0               # SWI-Prolog bridge (optional: Python rule engine otherwise)
+
+# Experiments
+scikit-learn>=1.2           # AUC, AP, calibration
+psutil>=5.9                 # memory measurements
+pytest>=7.4                 # python -m pytest tests/
+Flask>=2.3

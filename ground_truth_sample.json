@@ -1,0 +1,101 @@
+{
+  "frame_10": {
+    "detections": [
+      {
+        "class_name": "person",
+        "bbox": [200, 200, 300, 400],
+        "track_id": 1
+      },
+      {
+        "class_name": "laptop",
+        "bbox": [500, 350, 600, 450],
+        "track_id": 2
+      }
+    ],
+    "anomalies": []
+  },
+  "frame_25": {
+    "detections": [
+      {
+        "class_name": "person",
+        "bbox": [210, 210, 310, 410],
+        "track_id": 1
+      },
+      {
+        "class_name": "laptop",
+        "bbox": [505, 355, 605, 455],
+        "track_id": 2
+      }
+    ],
+    "anomalies": []
+  },
+  "frame_50": {
+    "detections": [
+      {
+        "class_name": "person",
+        "bbox": [250, 220, 350, 420],
+        "track_id": 1
+      },
+      {
+        "class_name": "laptop",
+        "bbox": [270, 370, 370, 470],
+        "track_id": 2
+      }
+    ],
+    "anomalies": [
+      {
+        "type": "theft",
+        "person_id": 1,
+        "object_id": 2,
+        "description": "Person carrying laptop away"
+      }
+    ]
+  },
+  "frame_75": {
+    "detections": [
+      {
+        "class_name": "person",
+        "bbox": [300, 250, 400, 450],
+        "track_id": 1
+      },
+      {
+        "class_name": "laptop",
+        "bbox": [320, 400, 420, 500],
+        "track_id": 2
+      },
+      {
+        "class_name": "backpack",
+        "bbox": [100, 100, 200, 250],
+        "track_id": 3
+      }
+    ],
+    "anomalies": [
+      {
+        "type": "theft",
+        "person_id": 1,
+        "object_id": 2,
+        "description": "Person still carrying laptop"
+      }
+    ]
+  },
+  "frame_100": {
+    "detections": [
+      {
+        "class_name": "person",
+        "bbox": [400, 300, 500, 500],
+        "track_id": 1
+      },
+      {
+        "class_name": "person",
+        "bbox": [150, 150, 250, 350],
+        "track_id": 4
+      },
+      {
+        "class_name": "backpack",
+        "bbox": [110, 110, 210, 260],
+        "track_id": 3
+      }
+    ],
+    "anomalies": []
+  }
+}

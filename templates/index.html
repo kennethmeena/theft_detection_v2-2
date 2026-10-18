@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theft Detection System - Web Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .panel {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border: 2px solid #e9ecef;
+        }
+
+        .panel h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        select, input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input[type="file"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-start {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-start:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-stop {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-stop:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .btn-download {
+            background: #007bff;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .btn-download:hover {
+            background: #0056b3;
+        }
+
+        .video-feed {
+            width: 100%;
+            border-radius: 10px;
+            border: 3px solid #667eea;
+            background: #000;
+            min-height: 400px;
+        }
+
+        .status-bar {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .status-running {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-stopped {
+            background: #6c757d;
+            color: white;
+        }
+
+        .detections-full {
+            grid-column: 1 / -1;
+        }
+
+        .detections-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .detections-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .detections-table td {
+            padding: 12px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .detections-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .crop-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .crop-image:hover {
+            transform: scale(2);
+            z-index: 1000;
+        }
+
+        .type-badge {
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.85em;
+            background: #667eea;
+            color: white;
+        }
+
+        .upload-area {
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            background: #f8f9fa;
+            margin-bottom: 15px;
+        }
+
+        #uploadStatus {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .success-msg {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .error-msg {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ Neuro-Symbolic Theft Detection System</h1>
+            <p>Real-time AI-powered surveillance with pickpocket detection</p>
+        </div>
+
+        <div class="content">
+            <div class="panel">
+                <h2>📹 Video Source</h2>
+                
+                <div class="control-group">
+                    <label for="sourceType">Select Source Type:</label>
+                    <select id="sourceType" onchange="toggleSourceOptions()">
+                        <option value="webcam">Webcam (Live Feed)</option>
+                        <option value="upload">Upload Video File</option>
+                    </select>
+                </div>
+
+                <div id="uploadSection" style="display: none;">
+                    <div class="upload-area">
+                        <input type="file" id="videoFile" accept="video/*" onchange="handleFileUpload()">
+                        <p style="margin-top: 10px; color: #666;">Supported: MP4, AVI, MOV, MKV</p>
+                    </div>
+                    <div id="uploadStatus"></div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-start" onclick="startDetection()">▶️ Start Detection</button>
+                    <button class="btn-stop" onclick="stopDetection()">⏹️ Stop</button>
+                </div>
+
+                <button class="btn-download" onclick="downloadReport()">📥 Download Report</button>
+            </div>
+
+            <div class="panel">
+                <h2>📊 System Status</h2>
+                <div class="status-bar">
+                    <div class="status-item">
+                        <strong>Status:</strong>
+                        <span id="statusBadge" class="status-badge status-stopped">Stopped</span>
+                    </div>
+                    <div class="status-item">
+                        <strong>Frame:</strong>
+                        <span id="frameCount">0</span>
+                    </div>
+                    <div class="status-item">
+                        <strong>FPS:</strong>
+                        <span id="fps">0</span>
+                    </div>
+                    <div class="status-item">
+                        <strong>Detections:</strong>
+                        <span id="detectionCount" style="color: #dc3545; font-weight: 700;">0</span>
+                    </div>
+                </div>
+
+                <img id="videoFeed" class="video-feed" src="" alt="Video feed will appear here">
+            </div>
+
+            <div class="panel detections-full">
+                <h2>🚨 Theft Detections</h2>
+                <table class="detections-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Time</th>
+                            <th>Frame</th>
+                            <th>Type</th>
+                            <th>Person ID</th>
+                            <th>Object</th>
+                            <th>Image</th>
+                            <th>Detected At</th>
+                        </tr>
+                    </thead>
+                    <tbody id="detectionsBody">
+                        <tr>
+                            <td colspan="8" style="text-align: center; color: #999; padding: 30px;">
+                                No detections yet. Start detection to begin monitoring.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let updateInterval = null;
+        let uploadedVideoPath = null;
+
+        function toggleSourceOptions() {
+            const sourceType = document.getElementById('sourceType').value;
+            document.getElementById('uploadSection').style.display = 
+                sourceType === 'upload' ? 'block' : 'none';
+        }
+
+        async function handleFileUpload() {
+            const fileInput = document.getElementById('videoFile');
+            const file = fileInput.files[0];
+            
+            if (!file) return;
+
+            const statusDiv = document.getElementById('uploadStatus');
+            statusDiv.textContent = 'Uploading...';
+            statusDiv.className = '';
+
+            const formData = new FormData();
+            formData.append('video', file);
+
+            try {
+                const response = await fetch('/upload_video', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    uploadedVideoPath = data.filepath;
+                    statusDiv.textContent = `✓ Uploaded: ${file.name}`;
+                    statusDiv.className = 'success-msg';
+                } else {
+                    statusDiv.textContent = `✗ Error: ${data.message}`;
+                    statusDiv.className = 'error-msg';
+                }
+            } catch (error) {
+                statusDiv.textContent = `✗ Upload failed: ${error.message}`;
+                statusDiv.className = 'error-msg';
+            }
+        }
+
+        async function startDetection() {
+            const sourceType = document.getElementById('sourceType').value;
+            let videoPath = 'webcam';
+
+            if (sourceType === 'upload') {
+                if (!uploadedVideoPath) {
+                    alert('Please upload a video first!');
+                    return;
+                }
+                videoPath = uploadedVideoPath;
+            }
+
+            try {
+                const response = await fetch('/start_detection', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        source_type: sourceType,
+                        video_path: videoPath
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    document.getElementById('videoFeed').src = '/video_feed?' + new Date().getTime();
+                    startStatusUpdates();
+                }
+            } catch (error) {
+                alert('Failed to start detection: ' + error.message);
+            }
+        }
+
+        async function stopDetection() {
+            try {
+                await fetch('/stop_detection', {method: 'POST'});
+                stopStatusUpdates();
+                document.getElementById('statusBadge').textContent = 'Stopped';
+                document.getElementById('statusBadge').className = 'status-badge status-stopped';
+            } catch (error) {
+                alert('Failed to stop detection: ' + error.message);
+            }
+        }
+
+        function startStatusUpdates() {
+            if (updateInterval) clearInterval(updateInterval);
+            
+            updateInterval = setInterval(async () => {
+                try {
+                    const statusResponse = await fetch('/get_status');
+                    const status = await statusResponse.json();
+
+                    document.getElementById('statusBadge').textContent = 
+                        status.running ? 'Running' : 'Stopped';
+                    document.getElementById('statusBadge').className = 
+                        `status-badge ${status.running ? 'status-running' : 'status-stopped'}`;
+                    
+                    document.getElementById('frameCount').textContent = status.frame_count;
+                    document.getElementById('fps').textContent = status.fps;
+                    document.getElementById('detectionCount').textContent = status.total_detections;
+
+                    const detectionsResponse = await fetch('/get_detections');
+                    const detectionsData = await detectionsResponse.json();
+                    updateDetectionsTable(detectionsData.detections);
+
+                    if (!status.running) {
+                        stopStatusUpdates();
+                    }
+                } catch (error) {
+                    console.error('Status update failed:', error);
+                }
+            }, 1000);
+        }
+
+        function stopStatusUpdates() {
+            if (updateInterval) {
+                clearInterval(updateInterval);
+                updateInterval = null;
+            }
+        }
+
+        function updateDetectionsTable(detections) {
+            const tbody = document.getElementById('detectionsBody');
+            
+            if (detections.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; color: #999; padding: 30px;">
+                            No detections yet. Monitoring in progress...
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            tbody.innerHTML = detections.map(d => {
+                return `
+                    <tr>
+                        <td>${d.id}</td>
+                        <td><strong>${d.timestamp}</strong></td>
+                        <td>${d.frame}</td>
+                        <td><span class="type-badge">${d.type}</span></td>
+                        <td>Person ${d.person_id}</td>
+                        <td>${d.object_class}</td>
+                        <td>${d.crop_image ? 
+                            `<img src="data:image/jpeg;base64,${d.crop_image}" class="crop-image" 
+                                  title="Click to enlarge">` : 
+                            'N/A'}</td>
+                        <td>${d.detected_at}</td>
+                    </tr>`;
+            }).join('');
+        }
+
+        async function downloadReport() {
+            try {
+                window.location.href = '/download_report';
+            } catch (error) {
+                alert('Failed to download report: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

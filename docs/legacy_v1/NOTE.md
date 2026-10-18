@@ -1,0 +1,1 @@
+These are the documents from v1.0 to v1.4, kept for history only. They describe behaviour that v2.0 changed (see ../../CHANGES_v2.md). Several of them contain performance figures that were never measured and port numbers that were wrong. Do not cite them. Use ../../README.md and ../../EXPERIMENTS.md.
